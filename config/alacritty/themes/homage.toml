@@ -1,0 +1,60 @@
+# ─────────────────────────────────────────────────────────────
+# Doom Homage Black
+# Alacritty
+# ─────────────────────────────────────────────────────────────
+
+[colors.primary]
+background = '0x000000'
+foreground = '0xbbc2cf'
+
+# Cursor
+[colors.cursor]
+text = '0x000000'
+cursor = '0xdfdfdf'
+
+# Selection
+[colors.selection]
+text = '0xbbc2cf'
+background = '0x003c64'
+
+# ─────────────────────────────────────────────────────────────
+# Normal ANSI colors
+# ─────────────────────────────────────────────────────────────
+
+[colors.normal]
+black   = '0x000000'
+red     = '0xff6c6b'
+green   = '0x98be65'
+yellow  = '0xecbe7b'
+blue    = '0x0170bf'
+magenta = '0xc678dd'
+cyan    = '0x46d9ff'
+white   = '0xbbc2cf'
+
+# ─────────────────────────────────────────────────────────────
+# Bright ANSI colors
+# ─────────────────────────────────────────────────────────────
+
+[colors.bright]
+black   = '0x5b6268'
+red     = '0xff6c6b'
+green   = '0x98be65'
+yellow  = '0xecbe7b'
+blue    = '0x46a5ff'
+magenta = '0xa9a1e1'
+cyan    = '0x4db5bd'
+white   = '0xdfdfdf'
+
+# ─────────────────────────────────────────────────────────────
+# Dim colors
+# ─────────────────────────────────────────────────────────────
+
+[colors.dim]
+black   = '0x1b2229'
+red     = '0xb05252'
+green   = '0x6b8a47'
+yellow  = '0xa4865f'
+blue    = '0x003c64'
+magenta = '0x86608f'
+cyan    = '0x356f76'
+white   = '0x73797e'

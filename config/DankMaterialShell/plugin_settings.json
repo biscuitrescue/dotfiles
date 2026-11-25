@@ -1,5 +1,37 @@
 {
   "dmsLenovoBatterySettings": {
     "enabled": true
+  },
+  "volumeMixer": {
+    "enabled": true
+  },
+  "worldClock": {
+    "enabled": false,
+    "iconOnly": false
+  },
+  "usbManager": {
+    "enabled": true
+  },
+  "webSearch": {
+    "enabled": true,
+    "searchEngines": [],
+    "disabledEngines": []
+  },
+  "wallpaperBing": {
+    "enabled": true
+  },
+  "warpToggle": {
+    "enabled": true
+  },
+  "tasks": {
+    "enabled": false
+  },
+  "audioPortSwitcher": {
+    "enabled": true,
+    "language": "en"
+  },
+  "smartTimer": {
+    "enabled": true,
+    "noTrigger": true
   }
 }

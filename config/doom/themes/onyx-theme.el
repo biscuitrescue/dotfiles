@@ -1,489 +1,917 @@
-;;; doom-onyx-theme.el - based on the Onyx AutoTheme
-;;; -*- lexical-binding: t; no-byte-compile: t; -*-
-
-(require 'doom-themes)
-
-;;
-(defgroup doom-onyx-theme nil
-  "Options for the `doom-onyx' theme."
-  :group 'doom-themes)
-
-(defcustom doom-onyx-brighter-modeline nil
-  "If non-nil, more vivid colors will be used to style the mode-line."
-  :group 'doom-onyx-theme
-  :type 'boolean)
-
-(defcustom doom-onyx-brighter-comments nil
-  "If non-nil, more vivid colors will be used for comments."
-  :group 'doom-onyx-theme
-  :type 'boolean)
-
-(defcustom doom-onyx-colorful-headers nil
-  "If non-nil, headers in org-mode will be more colorful."
-  :group 'doom-onyx-theme
-  :type 'boolean)
-
-(defcustom doom-onyx-comment-bg doom-onyx-brighter-comments
-  "If non-nil, comments will have a subtle, darker background."
-  :group 'doom-onyx-theme
-  :type 'boolean)
-
-(defcustom doom-onyx-padded-modeline doom-themes-padded-modeline
-  "If non-nil, adds padding to the mode-line."
-  :group 'doom-onyx-theme
-  :type '(choice integer boolean))
-
-;;
-(def-doom-theme onyx
-  "A dark pastel theme based on the Onyx AutoTheme."
-
-  ;; name        default     256         16
-  ((bg         '("#0c0c0c" "#0c0c0c" "black"))
-   (bg-alt     '("#0c0c0c" "#0c0c0c" "black"))
-
-   (base0      '("#1a1a1a" "#1a1a1a" "black"))
-   (base1      '("#0c0c0c" "#0c0c0c" "black"))
-   (base2      '("#293334" "#293334" "brightblack"))
-   (base3      '("#393D3F" "#393D3F" "brightblack"))
-   (base4      '("#837A75" "#837A75" "brightblack"))
-   (base5      '("#837A75" "#837A75" "brightblack"))
-   (base6      '("#cecece" "#cecece" "brightwhite"))
-   (base7      '("#F7F0F5" "#F7F0F5" "brightwhite"))
-   (base8      '("#ffffff" "#ffffff" "white"))
-
-   (fg         '("#bdc4a7" "#bdc4a7" "white"))
-   (fg-alt     '("#F7F0F5" "#F7F0F5" "brightwhite"))
-
-   (grey       '("#393D3F" "#393D3F" "brightblack"))
-
-   (red        '("#F02D3A" "#F02D3A" "red"))
-   (orange     '("#F49D6E" "#F49D6E" "brightred"))
-   (green      '("#9FC490" "#9FC490" "green"))
-   (teal       '("#75BBA7" "#75BBA7" "brightgreen"))
-   (yellow     '("#F9DF74" "#F9DF74" "yellow"))
-   (blue       '("#7e8dba" "#7e8dba" "brightblue"))
-   (dark-blue  '("#7180ac" "#7180ac" "blue"))
-   (magenta    '("#987284" "#987284" "magenta"))
-   (violet     '("#9B5094" "#9B5094" "brightmagenta"))
-   (cyan       '("#99EDCC" "#99EDCC" "brightcyan"))
-   (dark-cyan  '("#75BBA7" "#75BBA7" "cyan"))
-
-   ;; face categories -- required for all themes
-   (highlight      yellow)
-   (vertical-bar   base2)
-   (selection      base2)
-   (builtin        blue)
-   (comments       orange)
-   (doc-comments   orange)
-   (constants      cyan)
-   (functions      blue)
-   (keywords       fg)
-   (methods        teal)
-   (operators      red)
-   (type           fg)
-   (strings        green)
-   (variables      yellow)
-   (numbers        yellow)
-   (region         base2)
-   (error          red)
-   (warning        yellow)
-   (success        green)
-   (vc-modified    orange)
-   (vc-added       green)
-   (vc-deleted     red)
-
-   ;; custom categories
-   (level1 magenta)
-   (level2 blue)
-   (level3 green)
-   (level4 yellow)
-   (level5 cyan)
-   (level6 orange)
-   (level7 dark-blue)
-   (level8 violet)
-   (level9 magenta)
-
-   (-modeline-bright doom-onyx-brighter-modeline)
-   (-modeline-pad
-    (when doom-onyx-padded-modeline
-      (if (integerp doom-onyx-padded-modeline)
-          doom-onyx-padded-modeline
-        4)))
-
-   (region-alt base3)
-
-   (modeline-fg
-    fg)
-
-   (modeline-fg-alt
-    grey)
-
-   ;; Onyx modeline
-   ;; onyx-sel-bg = #293334
-   (modeline-bg
-    '("#293334" "#293334" "brightblack"))
-
-   (modeline-bg-l
-    '("#293334" "#293334" "brightblack"))
-
-   ;; Onyx inactive modeline
-   ;; onyx-bg = #0c0c0c
-   (modeline-bg-inactive
-    '("#0c0c0c" "#0c0c0c" "black"))
-
-   (modeline-bg-inactive-l
-    '("#0c0c0c" "#0c0c0c" "black")))
-
-  ;;;; Base theme face overrides
-  (((line-number &override)
-    :foreground grey)
-
-   ((line-number-current-line &override)
-    :foreground blue
-    :weight 'bold)
-
-   ;; Comments use Onyx orange #F49D6E
-   ((font-lock-comment-face &override)
-    :foreground orange)
+;;; onyx-theme.el -*- lexical-binding: t; -*-
 
-   (mode-line
-    :background modeline-bg
-    :foreground modeline-fg
-    :box
-    (if -modeline-pad
-        `(:line-width ,-modeline-pad :color ,modeline-bg)))
+(require 'autothemer)
 
-   (mode-line-inactive
-    :background modeline-bg-inactive
-    :foreground modeline-fg-alt
-    :box
-    (if -modeline-pad
-        `(:line-width ,-modeline-pad :color ,modeline-bg-inactive)))
+(autothemer-deftheme
+ onyx "A pastel onyx theme based on Kitty colors"
 
-   (mode-line-emphasis
-    :foreground
-    (if -modeline-bright base8 highlight))
+ ((((class color) (min-colors #xFFFFFF)))
+  ;; ─────────────────────────────────────────────
+  ;; Palette
+  ;; ─────────────────────────────────────────────
 
-   ;;;; company
-   (company-tooltip-selection
-    :background base2)
+  (onyx-bg           "#0c0c0c")
+  (onyx-bg-alt       "#111111")
+  (onyx-graphite     "#1a1a1a")
+  (onyx-sel-bg       "#293334")
+  (onyx-sel-fg       "#cecece")
 
-   ;;;; css-mode <built-in> / scss-mode
-   (css-proprietary-property
-    :foreground violet)
+  (onyx-fg           "#bdc4a7")
+  (onyx-fg-alt       "#cecece")
+  (onyx-muted        "#837A75")
+  (onyx-grey         "#393D3F")
 
-   (css-property
-    :foreground violet)
+  (onyx-black        "#0c0c0c")
+  (onyx-white        "#ffffff")
+  (onyx-white-alt    "#F7F0F5")
 
-   (css-selector
-    :foreground green)
+  (onyx-red          "#F02D3A")
+  (onyx-red-alt      "#F45B69")
 
-   ;;;; doom-modeline
-   (doom-modeline-bar
-    :background
-    (if -modeline-bright modeline-bg highlight))
+  (onyx-green        "#9FC490")
+  (onyx-green-alt    "#70AE6E")
 
-   ;;;; elscreen
-   (elscreen-tab-other-screen-face
-    :background base2
-    :foreground bg)
+  (onyx-yellow       "#FFE55C")
+  (onyx-yellow-alt   "#F0C080")
 
-   ;;;; helm
-   (helm-bookmark-w3m
-    :foreground violet)
+  (onyx-blue         "#9aa8d4")
+  (onyx-blue-alt     "#7180ac")
 
-   (helm-buffer-not-saved
-    :foreground violet)
+  (onyx-magenta      "#987284")
+  (onyx-magenta-alt  "#9B5094")
 
-   (helm-buffer-process
-    :foreground orange)
+  (onyx-cyan         "#99EDCC")
+  (onyx-cyan-alt     "#75BBA7")
 
-   (helm-buffer-saved-out
-    :foreground fg)
+  (onyx-orange       "#F49D6E")
+  (onyx-url          "#FFCAD4")
 
-   (helm-buffer-size
-    :foreground fg)
+  ;; Terminal / ANSI palette for Ghostel (separate from editor semantics).
+  (onyx-term-black          "#0c0c0c")
+  (onyx-term-red            "#F02D3A")
+  (onyx-term-green          "#9FC490")
+  (onyx-term-yellow         "#F9DF74")
+  (onyx-term-blue           "#7e8dba")
+  (onyx-term-magenta        "#987284")
+  (onyx-term-cyan           "#99EDCC")
+  (onyx-term-white          "#bdc4a7")
 
-   (helm-candidate-number
-    :foreground bg
-    :background fg)
+  (onyx-term-bright-black   "#393D3F")
+  (onyx-term-bright-red     "#F45B69")
+  (onyx-term-bright-green   "#70AE6E")
+  (onyx-term-bright-yellow  "#E6C79C")
+  (onyx-term-bright-blue    "#7180ac")
+  (onyx-term-bright-magenta "#9B5094")
+  (onyx-term-bright-cyan    "#75BBA7")
+  (onyx-term-bright-white   "#ffffff"))
 
-   (helm-ff-directory
-    :foreground blue
-    :weight 'bold)
+ ;; ─────────────────────────────────────────────
+ ;; Faces
+ ;; ─────────────────────────────────────────────
 
-   (helm-ff-executable
-    :foreground dark-blue
-    :inherit 'italic)
+ ((default
+   (:foreground onyx-fg :background onyx-bg))
 
-   (helm-ff-invalid-symlink
-    :foreground magenta
-    :weight 'bold)
+  ;; ────────────────────────────────────────────
+  ;; Basic Emacs
+  ;; ────────────────────────────────────────────
 
-   (helm-ff-prefix
-    :foreground bg
-    :background magenta)
+  (cursor
+   (:background onyx-yellow))
 
-   (helm-ff-symlink
-    :foreground magenta
-    :weight 'bold)
+  (region
+   (:background onyx-sel-bg :foreground onyx-sel-fg))
 
-   (helm-grep-finish
-    :foreground base2)
+  (highlight
+   (:background onyx-sel-bg :foreground onyx-fg))
 
-   (helm-grep-running
-    :foreground green)
+  (hl-line
+   (:background onyx-bg-alt :extend t))
 
-   (helm-header
-    :foreground base4
-    :underline nil
-    :box nil)
+  (fringe
+   (:background onyx-bg))
 
-   (helm-moccur-buffer
-    :foreground green)
+  (shadow
+   (:foreground onyx-muted))
 
-   (helm-separator
-    :foreground violet)
+  (link
+   (:foreground onyx-url :underline t))
 
-   (helm-source-go-package-godoc-description
-    :foreground yellow)
+  (button
+   (:foreground onyx-green-alt :underline t :weight 'bold))
 
-   ((helm-source-header &override)
-    :foreground magenta)
+  (warning
+   (:foreground onyx-yellow))
 
-   (helm-time-zone-current
-    :foreground orange)
+  (success
+   (:foreground onyx-green))
 
-   (helm-time-zone-home
-    :foreground violet)
+  (error
+   (:foreground onyx-red))
 
-   (helm-visible-mark
-    :foreground bg
-    :background base2)
+  (escape-glyph
+   (:foreground onyx-orange))
 
-   ;;;; highlight-quoted-mode
-   (highlight-quoted-symbol
-    :foreground cyan)
+  (homoglyph
+   (:foreground onyx-cyan))
 
-   (highlight-quoted-quote
-    :foreground magenta)
+  ;; ────────────────────────────────────────────
+  ;; Line numbers
+  ;; ────────────────────────────────────────────
 
-   ;;;; js2-mode
-   (js2-external-variable
-    :foreground violet)
+  (line-number
+   (:foreground onyx-grey
+    :background onyx-bg))
 
-   (js2-function-param
-    :foreground cyan)
+  (line-number-current-line
+   (:foreground onyx-blue
+    :background onyx-bg
+    :weight 'bold))
 
-   (js2-jsdoc-html-tag-delimiter
-    :foreground yellow)
+  ;; ────────────────────────────────────────────
+  ;; Syntax highlighting
+  ;; ────────────────────────────────────────────
 
-   (js2-jsdoc-html-tag-name
-    :foreground dark-blue)
+  (font-lock-comment-face
+   (:foreground onyx-yellow-alt :slant 'italic))
 
-   (js2-jsdoc-value
-    :foreground yellow)
+  (font-lock-doc-face
+   (:foreground onyx-orange :slant 'italic))
 
-   (js2-private-function-call
-    :foreground cyan)
+  (font-lock-keyword-face
+   (:foreground onyx-fg :weight 'bold))
 
-   (js2-private-member
-    :foreground base7)
+  (font-lock-builtin-face
+   (:foreground onyx-blue))
 
-   ;;;; markdown-mode
-   (markdown-markup-face
-    :foreground base5)
+  (font-lock-function-name-face
+   (:foreground onyx-blue :weight 'bold))
 
-   (markdown-header-face
-    :inherit 'bold
-    :foreground red)
+  (font-lock-function-call-face
+   (:foreground onyx-yellow-alt :weight 'bold))
 
-   ((markdown-code-face &override)
-    :background (doom-darken bg 0.075))
+  (font-lock-type-face
+   (:foreground onyx-yellow :slant 'italic))
 
-   ;;;; outline <built-in>
-   ((outline-1 &override)
-    :foreground level1)
+  (font-lock-constant-face
+   (:foreground onyx-cyan))
 
-   (outline-2
-    :inherit 'outline-1
-    :foreground level2)
+  (font-lock-variable-name-face
+   (:foreground onyx-fg))
 
-   (outline-3
-    :inherit 'outline-2
-    :foreground level3)
+  (font-lock-variable-use-face
+   (:foreground onyx-fg))
 
-   (outline-4
-    :inherit 'outline-3
-    :foreground level4)
+  (font-lock-string-face
+   (:foreground onyx-green-alt))
 
-   (outline-5
-    :inherit 'outline-4
-    :foreground level5)
+  (font-lock-preprocessor-face
+   (:foreground onyx-magenta))
 
-   (outline-6
-    :inherit 'outline-5
-    :foreground level6)
+  (font-lock-warning-face
+   (:foreground onyx-red :weight 'bold))
 
-   (outline-7
-    :inherit 'outline-6
-    :foreground level7)
+  ;; ────────────────────────────────────────────
+  ;; Tree-sitter
+  ;; ────────────────────────────────────────────
 
-   (outline-8
-    :inherit 'outline-7
-    :foreground level8)
+  (tree-sitter-hl-face:keyword
+   (:foreground onyx-fg :weight 'bold))
 
-   ;;;; org <built-in>
-   (org-agenda-date
-    :foreground cyan)
+  (tree-sitter-hl-face:function
+   (:foreground onyx-blue :weight 'bold))
 
-   (org-agenda-dimmed-todo-face
-    :foreground comments)
+  (tree-sitter-hl-face:function.call
+   (:foreground onyx-yellow-alt :weight 'bold))
 
-   (org-agenda-done
-    :foreground base4)
+  ;; ────────────────────────────────────────────
+  ;; Eglot semantic tokens
+  ;; ────────────────────────────────────────────
 
-   (org-agenda-structure
-    :foreground violet)
+  ;; Eglot stacks these faces on top of the font-lock face. By default
+  ;; the modifier faces inherit font-lock-function-name-face or
+  ;; font-lock-builtin-face, which paints declared variables and
+  ;; library symbols blue. Clear them so the face underneath decides.
 
-   ((org-block &override)
-    :background base0
-    :foreground violet)
+  (eglot-semantic-definition
+   (:inherit nil))
 
-   ((org-block-begin-line &override)
-    :background base0
-    :foreground red)
+  (eglot-semantic-declaration
+   (:inherit nil))
 
-   (org-code
-    :foreground yellow)
+  (eglot-semantic-modification
+   (:inherit nil))
 
-   (org-column
-    :background base1)
+  (eglot-semantic-defaultLibrary
+   (:inherit nil))
 
-   (org-column-title
-    :background base1
-    :bold t
-    :underline t)
+  (eglot-semantic-readonly
+   (:inherit nil))
 
-   (org-date
-    :foreground cyan)
+  ;; Leave function and method to font-lock, so definitions keep
+  ;; font-lock-function-name-face and calls keep
+  ;; font-lock-function-call-face.
 
-   ((org-document-info &override)
-    :foreground blue)
+  (eglot-semantic-function
+   (:inherit nil))
 
-   ((org-document-info-keyword &override)
-    :foreground comments)
+  (eglot-semantic-method
+   (:inherit nil))
 
-   (org-done
-    :foreground green
-    :background base2
-    :weight 'bold)
+  ;; ────────────────────────────────────────────
+  ;; Search / matching
+  ;; ────────────────────────────────────────────
 
-   (org-footnote
-    :foreground blue)
+  (match
+   (:foreground onyx-yellow :weight 'bold))
 
-   (org-headline-base
-    :foreground comments
-    :strike-through t
-    :bold nil)
+  (isearch
+   (:foreground onyx-black
+    :background onyx-yellow
+    :weight 'bold))
 
-   (org-headline-done
-    :foreground base4
-    :strike-through nil)
+  (isearch-fail
+   (:foreground onyx-fg
+    :background onyx-red))
 
-   ((org-link &override)
-    :foreground cyan)
+  (lazy-highlight
+   (:foreground onyx-fg
+    :background onyx-graphite))
 
-   (org-priority
-    :foreground cyan)
+  ;; ────────────────────────────────────────────
+  ;; Completion / Vertico
+  ;; ────────────────────────────────────────────
 
-   ((org-quote &override)
-    :background base0)
+  (minibuffer-prompt
+   (:foreground onyx-blue :weight 'bold))
 
-   (org-scheduled
-    :foreground green)
+  (completions-common-part
+   (:foreground onyx-yellow :weight 'bold))
 
-   (org-scheduled-previously
-    :foreground yellow)
+  (completions-first-difference
+   (:foreground onyx-red :weight 'bold))
 
-   (org-scheduled-today
-    :foreground orange)
+  (completions-first-match
+   (:foreground onyx-yellow :weight 'bold))
 
-   (org-sexp-date
-    :foreground base4)
+  (completions-highlight
+   (:background onyx-sel-bg
+    :foreground onyx-fg
+    :extend t))
 
-   ((org-special-keyword &override)
-    :foreground yellow)
+  (completions-annotations
+   (:foreground onyx-muted :slant 'italic))
 
-   (org-table
-    :foreground violet)
+  (vertico-current
+   (:background onyx-sel-bg
+    :foreground onyx-fg
+    :extend t))
 
-   ((org-tag &override)
-    :foreground teal)
+  ;; ────────────────────────────────────────────
+  ;; Orderless
+  ;; ────────────────────────────────────────────
 
-   (org-todo
-    :foreground red
-    :bold 'inherit
-    :background bg)
+  (orderless-match-face-0
+   (:foreground onyx-yellow :weight 'bold))
 
-   (org-upcoming-deadline
-    :foreground yellow)
+  (orderless-match-face-1
+   (:foreground onyx-cyan :weight 'bold))
 
-   (org-warning
-    :foreground red)
+  (orderless-match-face-2
+   (:foreground onyx-magenta :weight 'bold))
 
-   ;;;; rjsx-mode
-   (rjsx-tag
-    :foreground magenta)
+  (orderless-match-face-3
+   (:foreground onyx-green :weight 'bold))
 
-   (rjsx-attr
-    :foreground green
-    :slant 'italic
-    :weight 'medium)
+  ;; ────────────────────────────────────────────
+  ;; Marginalia
+  ;; ────────────────────────────────────────────
 
-   ;;;; solaire-mode
-   (solaire-hl-line-face
-    :background base2)
+  (marginalia-documentation
+   (:foreground onyx-muted :slant 'italic))
 
-   (solaire-mode-line-face
-    :inherit 'mode-line
-    :background modeline-bg-l
-    :box
-    (if -modeline-pad
-        `(:line-width ,-modeline-pad :color ,modeline-bg-l)))
+  (marginalia-file-priv-dir
+   (:foreground onyx-blue))
 
-   (solaire-mode-line-inactive-face
-    :inherit 'mode-line-inactive
-    :background modeline-bg-inactive-l
-    :box
-    (if -modeline-pad
-        `(:line-width ,-modeline-pad :color ,modeline-bg-inactive-l)))
+  (marginalia-file-priv-date
+   (:foreground onyx-muted))
 
-   (solaire-region-face
-    :background region-alt)
+  (marginalia-size
+   (:foreground onyx-muted))
 
-   ;;;; web-mode
-   (web-mode-builtin-face
-    :foreground orange)
+  (marginalia-number
+   (:foreground onyx-cyan))
 
-   (web-mode-css-selector-face
-    :foreground green)
+  (marginalia-type
+   (:foreground onyx-magenta))
 
-   (web-mode-html-attr-name-face
-    :foreground green)
+  (marginalia-key
+   (:foreground onyx-yellow))
 
-   (web-mode-html-tag-bracket-face
-    :inherit 'default)
+  ;; ────────────────────────────────────────────
+  ;; Corfu
+  ;; ────────────────────────────────────────────
 
-   (web-mode-html-tag-face
-    :foreground magenta
-    :weight 'bold)
+  (corfu-default
+   (:background onyx-bg-alt
+    :foreground onyx-fg))
 
-   (web-mode-preprocessor-face
-    :foreground orange))
+  (corfu-current
+   (:background onyx-sel-bg
+    :foreground onyx-fg
+    :weight 'bold))
 
-  ;;;; Base theme variable overrides
-  ()
-  )
+  (corfu-bar
+   (:background onyx-blue))
 
-;;; doom-onyx-theme.el ends here
+  (corfu-border
+   (:background onyx-sel-bg))
+
+  (corfu-annotations
+   (:foreground onyx-muted
+    :slant 'italic))
+
+  (corfu-deprecated
+   (:foreground onyx-grey
+    :strike-through t))
+
+  ;; ────────────────────────────────────────────
+  ;; Which-Key
+  ;; ────────────────────────────────────────────
+
+  (which-key-key-face
+   (:foreground onyx-yellow :weight 'bold))
+
+  (which-key-command-description-face
+   (:foreground onyx-fg))
+
+  (which-key-group-description-face
+   (:foreground onyx-magenta :weight 'bold))
+
+  (which-key-local-map-description-face
+   (:foreground onyx-blue))
+
+  (which-key-note-face
+   (:foreground onyx-muted))
+
+  (which-key-separator-face
+   (:foreground onyx-grey))
+
+  ;; ────────────────────────────────────────────
+  ;; Dired
+  ;; ────────────────────────────────────────────
+
+  (dired-directory
+   (:foreground onyx-blue :weight 'bold))
+
+;;;; dired
+
+  (dired-directory
+   (:foreground onyx-blue))
+
+  (dired-ignored
+   (:foreground onyx-grey))
+
+  (dired-flagged
+   (:foreground onyx-red))
+
+  (dired-header
+   (:foreground onyx-magenta :weight 'bold))
+
+  (dired-mark
+   (:foreground onyx-yellow :weight 'bold))
+
+  (dired-marked
+   (:foreground onyx-magenta :weight 'bold :inverse-video t))
+
+  (dired-symlink
+   (:foreground onyx-cyan :weight 'bold))
+
+  (dired-warning
+   (:foreground onyx-yellow))
+
+;;;; diredfl
+
+  (diredfl-dir-name
+   (:foreground onyx-blue))
+
+  (diredfl-dir-priv
+   (:foreground onyx-blue))
+
+  (diredfl-read-priv
+   (:foreground onyx-blue))
+
+  (diredfl-write-priv
+   (:foreground onyx-green))
+
+  (diredfl-exec-priv
+   (:foreground onyx-yellow))
+
+  (diredfl-symlink
+   (:foreground onyx-cyan))
+
+  (diredfl-link-priv
+   (:foreground onyx-cyan))
+
+  (diredfl-other-priv
+   (:foreground onyx-magenta))
+
+  (diredfl-no-priv
+   (:foreground onyx-grey))
+
+  ;; ────────────────────────────────────────────
+  ;; Git / Diff HL
+  ;; ────────────────────────────────────────────
+
+  (diff-hl-insert
+   (:foreground onyx-green-alt
+    :background onyx-green-alt))
+
+  (diff-hl-change
+   (:foreground onyx-orange
+    :background onyx-orange))
+
+  (diff-hl-delete
+   (:foreground onyx-red-alt
+    :background onyx-red-alt))
+
+  ;; ────────────────────────────────────────────
+  ;; Magit
+  ;; ────────────────────────────────────────────
+
+  (magit-section-heading
+   (:foreground onyx-yellow
+    :weight 'bold))
+
+  (magit-section-highlight
+   (:background onyx-bg-alt))
+
+  (magit-branch-local
+   (:foreground onyx-blue))
+
+  (magit-branch-remote
+   (:foreground onyx-green))
+
+  (magit-hash
+   (:foreground onyx-blue))
+
+  (magit-diff-added
+   (:foreground onyx-green
+    :background "#0f1a0f"))
+
+  (magit-diff-added-highlight
+   (:foreground onyx-green
+    :background "#1a2a1a"))
+
+  (magit-diff-removed
+   (:foreground onyx-red
+    :background "#1a0f0f"))
+
+  (magit-diff-removed-highlight
+   (:foreground onyx-red
+    :background "#2a1a1a"))
+
+  (magit-diff-context
+   (:foreground onyx-muted))
+
+  (magit-diff-context-highlight
+   (:foreground onyx-grey
+    :background onyx-bg-alt))
+
+  ;; ────────────────────────────────────────────
+  ;; LSP
+  ;; ────────────────────────────────────────────
+
+  (lsp-inlay-hint-face
+   (:foreground onyx-muted))
+
+  (lsp-inlay-hint-type-face
+   (:foreground onyx-muted
+    :slant 'italic))
+
+  (lsp-inlay-hint-parameter-face
+   (:foreground onyx-muted
+    :slant 'italic))
+
+  (lsp-face-highlight-textual
+   (:background onyx-graphite))
+
+  (lsp-face-highlight-read
+   (:background onyx-graphite))
+
+  (lsp-face-highlight-write
+   (:background onyx-sel-bg))
+
+  ;; ────────────────────────────────────────────
+  ;; Flycheck
+  ;; ────────────────────────────────────────────
+
+  (flycheck-error
+   (:underline (:style 'wave
+                :color onyx-red)))
+
+  (flycheck-warning
+   (:underline (:style 'wave
+                :color onyx-yellow)))
+
+  (flycheck-info
+   (:underline (:style 'wave
+                :color onyx-blue)))
+
+  ;; ────────────────────────────────────────────
+  ;; Parentheses
+  ;; ────────────────────────────────────────────
+
+  (show-paren-match
+   (:foreground onyx-yellow
+    :weight 'bold
+    :underline t))
+
+  (show-paren-mismatch
+   (:foreground onyx-black
+    :background onyx-red
+    :weight 'bold))
+
+  ;; ────────────────────────────────────────────
+  ;; Org
+  ;; ────────────────────────────────────────────
+
+  (org-level-1
+   (:foreground onyx-magenta
+    :weight 'bold
+    :height 1.2))
+
+  (org-level-2
+   (:foreground onyx-blue
+    :weight 'bold
+    :height 1.1))
+
+  (org-level-3
+   (:foreground onyx-green
+    :weight 'bold))
+
+  (org-level-4
+   (:foreground onyx-yellow-alt))
+
+  (org-level-5
+   (:foreground onyx-cyan))
+
+  (org-level-6
+   (:foreground onyx-orange))
+
+  (org-document-title
+   (:foreground onyx-white-alt
+    :weight 'bold
+    :height 1.5))
+
+  (org-link
+   (:foreground onyx-url
+    :underline t))
+
+  (org-todo
+   (:foreground onyx-red
+    :weight 'bold))
+
+  (org-done
+   (:foreground onyx-green-alt
+    :weight 'bold))
+
+  (org-warning
+   (:foreground onyx-yellow))
+
+  (org-date
+   (:foreground onyx-blue))
+
+  (org-verbatim
+   (:foreground onyx-green-alt
+    :weight 'bold
+    :background onyx-graphite))
+
+  (org-code
+   (:foreground onyx-yellow
+    :weight 'bold
+    :background onyx-graphite))
+
+  (org-block
+   (:background onyx-graphite
+    :extend t))
+
+  (org-block-begin-line
+   (:background onyx-graphite
+    :foreground onyx-red-alt
+    :extend t
+    :weight 'bold
+    :height 0.9))
+
+  (org-block-end-line
+   (:background onyx-graphite
+    :foreground onyx-red-alt
+    :extend t
+    :weight 'bold
+    :height 0.9))
+
+  (org-quote
+   (:background onyx-graphite
+    :extend t))
+
+  ;; ────────────────────────────────────────────
+  ;; Modeline
+  ;; ────────────────────────────────────────────
+
+  (mode-line
+   (:background onyx-sel-bg
+    :foreground onyx-fg))
+
+  (mode-line-inactive
+   (:background onyx-bg
+    :foreground onyx-grey))
+
+  (doom-modeline-bar
+   (:background onyx-magenta))
+
+  (doom-modeline-panel
+   (:background onyx-sel-bg
+    :foreground onyx-fg))
+
+  (doom-modeline-buffer-file
+   (:foreground onyx-fg))
+
+  (doom-modeline-buffer-path
+   (:foreground onyx-blue))
+
+  (doom-modeline-buffer-modified
+   (:foreground onyx-yellow))
+
+  (doom-modeline-project-dir
+   (:foreground onyx-magenta
+    :weight 'bold))
+
+  (doom-modeline-project-parent
+   (:foreground onyx-blue))
+
+  (doom-modeline-project-root
+   (:foreground onyx-magenta))
+
+  (doom-modeline-info
+   (:foreground onyx-green))
+
+  (doom-modeline-warning
+   (:foreground onyx-yellow))
+
+  (doom-modeline-urgent
+   (:foreground onyx-red))
+
+  (doom-modeline-macro
+   (:foreground onyx-magenta-alt))
+
+  ;; ────────────────────────────────────────────
+  ;; Meow
+  ;; ────────────────────────────────────────────
+
+  (meow-normal-indicator
+   (:foreground onyx-blue
+    :weight 'bold))
+
+  (meow-insert-indicator
+   (:foreground onyx-green
+    :weight 'bold))
+
+  (meow-motion-indicator
+   (:foreground onyx-yellow
+    :weight 'bold))
+
+  (meow-keypad-indicator
+   (:foreground onyx-magenta
+    :weight 'bold))
+
+  ;; ────────────────────────────────────────────
+  ;; VTerm
+  ;; ────────────────────────────────────────────
+
+  (vterm-color-black
+   (:foreground onyx-bg
+    :background onyx-bg))
+
+  (vterm-color-red
+   (:foreground onyx-red
+    :background onyx-red))
+
+  (vterm-color-green
+   (:foreground onyx-green
+    :background onyx-green))
+
+  (vterm-color-yellow
+   (:foreground onyx-yellow
+    :background onyx-yellow))
+
+  (vterm-color-blue
+   (:foreground onyx-blue
+    :background onyx-blue))
+
+  (vterm-color-magenta
+   (:foreground onyx-magenta
+    :background onyx-magenta))
+
+  (vterm-color-cyan
+   (:foreground onyx-cyan
+    :background onyx-cyan))
+
+  (vterm-color-white
+   (:foreground onyx-fg
+    :background onyx-fg))
+
+  ;; ────────────────────────────────────────────
+  ;; Ghostel / ANSI terminal palette
+  ;; ────────────────────────────────────────────
+
+  ;; Ghostel's terminal surface and 16 ANSI colors are styled through
+  ;; ghostel-default and the ansi-color-* faces.
+
+  (ghostel-default
+   (:foreground onyx-term-white
+    :background onyx-term-black))
+
+  ;; Normal ANSI colors
+  (ansi-color-black
+   (:foreground onyx-term-black :background onyx-term-black))
+
+  (ansi-color-red
+   (:foreground onyx-term-red :background onyx-term-red))
+
+  (ansi-color-green
+   (:foreground onyx-term-green :background onyx-term-green))
+
+  (ansi-color-yellow
+   (:foreground onyx-term-yellow :background onyx-term-yellow))
+
+  (ansi-color-blue
+   (:foreground onyx-term-blue :background onyx-term-blue))
+
+  (ansi-color-magenta
+   (:foreground onyx-term-magenta :background onyx-term-magenta))
+
+  (ansi-color-cyan
+   (:foreground onyx-term-cyan :background onyx-term-cyan))
+
+  (ansi-color-white
+   (:foreground onyx-term-white :background onyx-term-white))
+
+  ;; Bright ANSI colors
+  (ansi-color-bright-black
+   (:foreground onyx-term-bright-black
+    :background onyx-term-bright-black))
+
+  (ansi-color-bright-red
+   (:foreground onyx-term-bright-red
+    :background onyx-term-bright-red))
+
+  (ansi-color-bright-green
+   (:foreground onyx-term-bright-green
+    :background onyx-term-bright-green))
+
+  (ansi-color-bright-yellow
+   (:foreground onyx-term-bright-yellow
+    :background onyx-term-bright-yellow))
+
+  (ansi-color-bright-blue
+   (:foreground onyx-term-bright-blue
+    :background onyx-term-bright-blue))
+
+  (ansi-color-bright-magenta
+   (:foreground onyx-term-bright-magenta
+    :background onyx-term-bright-magenta))
+
+  (ansi-color-bright-cyan
+   (:foreground onyx-term-bright-cyan
+    :background onyx-term-bright-cyan))
+
+  (ansi-color-bright-white
+   (:foreground onyx-term-bright-white
+    :background onyx-term-bright-white))
+
+  ;; Terminal text attributes
+  (ansi-color-bold
+   (:weight 'bold))
+
+  (ansi-color-italic
+   (:slant 'italic))
+
+  ;; ────────────────────────────────────────────
+  ;; Popup / Header / Tab UI
+  ;; ────────────────────────────────────────────
+
+  (header-line
+   (:background onyx-bg
+    :foreground onyx-fg))
+
+  (tab-bar
+   (:background onyx-bg
+    :foreground onyx-muted))
+
+  (tab-bar-tab
+   (:background onyx-sel-bg
+    :foreground onyx-fg
+    :weight 'bold))
+
+  (tab-bar-tab-inactive
+   (:background onyx-bg
+    :foreground onyx-grey))
+
+  (window-divider
+   (:foreground onyx-graphite))
+
+  (window-divider-first-pixel
+   (:foreground onyx-graphite))
+
+  (window-divider-last-pixel
+   (:foreground onyx-graphite))
+
+  ;; ────────────────────────────────────────────
+  ;; Doom Dashboard
+  ;; ────────────────────────────────────────────
+
+  (doom-dashboard-banner
+   (:foreground onyx-magenta))
+
+  (doom-dashboard-menu-title
+   (:foreground onyx-yellow
+    :weight 'bold))
+
+  (doom-dashboard-menu-desc
+   (:foreground onyx-muted))
+
+  (doom-dashboard-loaded
+   (:foreground onyx-green))
+
+  (doom-dashboard-footer
+   (:foreground onyx-muted
+    :slant 'italic))
+
+  ;; ────────────────────────────────────────────
+  ;; Misc
+  ;; ────────────────────────────────────────────
+
+  (tooltip
+   (:background onyx-graphite
+    :foreground onyx-fg))
+
+  (widget-field
+   (:background onyx-graphite
+    :foreground onyx-fg))
+
+  (secondary-selection
+   (:background onyx-graphite
+    :foreground onyx-fg)))
+
+
+ ;; ─────────────────────────────────────────────
+ ;; Theme variables
+ ;; ─────────────────────────────────────────────
+
+ (custom-theme-set-variables
+  'onyx
+
+  `(ansi-color-names-vector
+    [,onyx-term-black
+     ,onyx-term-red
+     ,onyx-term-green
+     ,onyx-term-yellow
+     ,onyx-term-blue
+     ,onyx-term-magenta
+     ,onyx-term-cyan
+     ,onyx-term-white])
+
+  `(pdf-view-midnight-colors
+    '(,onyx-fg . ,onyx-bg))))
+
+
+;; ─────────────────────────────────────────────
+;; Terminal frames
+;; ─────────────────────────────────────────────
+
+(when (not (display-graphic-p))
+  (setq terminal-frame-background-mode 'dark)
+
+  (custom-theme-set-faces
+   'onyx
+
+   `(default
+     ((t (:foreground "#bdc4a7"
+          :background "#0c0c0c"))))
+
+   `(cursor
+     ((t (:background "#FFE55C"))))
+
+   `(region
+     ((t (:background "#293334"))))
+
+   `(mode-line
+     ((t (:foreground "#bdc4a7"
+          :background "#293334"))))
+
+   `(mode-line-inactive
+     ((t (:foreground "#393D3F"
+          :background "#0c0c0c"))))))
+
+
+(provide-theme 'onyx)

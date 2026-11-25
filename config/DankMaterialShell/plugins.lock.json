@@ -1,0 +1,66 @@
+{
+  "lockfileVersion": 1,
+  "plugins": {
+    "audioPortSwitcher": {
+      "repo": "https://github.com/osvaldx/Audio-Port-Switcher",
+      "commit": "c09de3433fce36f250625c3ac7ce7dcda8c17fee"
+    },
+    "bitwarden": {
+      "repo": "https://github.com/coldi1337/dms-bitwarden-cli",
+      "commit": "299161aa02dd6dad7f8061be41224fc4bc2c21b2"
+    },
+    "calculator": {
+      "repo": "https://github.com/rochacbruno/DankCalculator",
+      "commit": "a27b80ad8c3dd42da11af83461674fb362817515"
+    },
+    "catWidget": {
+      "repo": "https://github.com/xi-ve/cat-dms",
+      "commit": "eb7b5138b672be3c06445dd80de6bc30c3076030"
+    },
+    "cavaVisualizer": {
+      "repo": "https://github.com/ernestowgg/cava-visualizer",
+      "commit": "2d08bef95bc7cd170ad5730a27791c9af6d80a52"
+    },
+    "dmsThemeSync": {
+      "repo": "https://github.com/arqueon/dms-theme-sync",
+      "commit": "27fd2a8f4d1bc92994e1fa8d89dc0ac2fb80cff5"
+    },
+    "smartTimer": {
+      "repo": "https://github.com/lung595/Sands",
+      "commit": "a7282c38f7f682f76c3f91779b0894ec82f298df"
+    },
+    "systemMonitorPlus": {
+      "repo": "https://github.com/Dadangdut33/dms-plugins",
+      "path": "SystemMonitorPlus",
+      "commit": "63fe6b87c497f1f7c2ea61432716817db1c5c3a4"
+    },
+    "tasks": {
+      "repo": "https://github.com/AyoItsYas/dms-tasks",
+      "commit": "da212be5e329053a9a1e77b3826221674c6bbe77"
+    },
+    "usbManager": {
+      "repo": "https://github.com/NordicsSys/dms-usb-manager",
+      "commit": "483d97c108314b1cf0c5df62141517e79636d937"
+    },
+    "volumeMixer": {
+      "repo": "https://github.com/cwelsys/dms-volume-mixer",
+      "commit": "ca4239e7ab200f505fcd2923df44ff20cae01c1c"
+    },
+    "wallpaperBing": {
+      "repo": "https://github.com/max72bra/DankPluginBingWallpaper",
+      "commit": "143b473a4680dd8485279b5845a09c679de61c71"
+    },
+    "warpToggle": {
+      "repo": "https://github.com/ahmed-mekky/dms-warp-toggle",
+      "commit": "ba966c2e05999e8044019119c56169929db5f6ff"
+    },
+    "webSearch": {
+      "repo": "https://github.com/devnullvoid/dms-web-search",
+      "commit": "821f5b437ea96739ce1cbc85ce324fb55e8884bb"
+    },
+    "worldClock": {
+      "repo": "https://github.com/rochacbruno/WorldClock",
+      "commit": "92dafcd81244dc128c1efc26589c5db17b0c3c16"
+    }
+  }
+}

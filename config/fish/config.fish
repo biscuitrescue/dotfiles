@@ -107,4 +107,4 @@ function ipub
 end
 
 starship init fish | source
-# direnv hook fish | source
+direnv hook fish | source

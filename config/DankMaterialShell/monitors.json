@@ -76,14 +76,17 @@
         "eDP-1": {
           "mode": "1920x1080@59.999",
           "position": {
-            "x": 2739,
-            "y": 99
+            "x": 0,
+            "y": 0
           },
           "scale": 1.25,
           "transform": "Normal",
           "vrr": false,
           "disabled": true,
-          "hyprland": {}
+          "hyprland": {
+            "colorManagement": "dp3",
+            "bitdepth": 10
+          }
         },
         "DP-1": {
           "mode": "3440x1440@99.997",
@@ -95,7 +98,12 @@
           "transform": "Normal",
           "vrr": false,
           "disabled": false,
-          "hyprland": {}
+          "hyprland": {
+            "colorManagement": "auto",
+            "bitdepth": 10,
+            "sdrBrightness": 2,
+            "sdrSaturation": 1.5
+          }
         }
       }
     },
@@ -104,17 +112,17 @@
       "name": "lg only",
       "outputs": {
         "eDP-1": {
-          "mode": null,
+          "mode": "1920x1080@59.999",
           "position": {
             "x": 0,
             "y": 0
           },
-          "scale": 1,
+          "scale": 1.25,
           "transform": "Normal",
           "vrr": false,
           "disabled": true,
           "hyprland": {
-            "colorManagement": "adobe",
+            "colorManagement": "dp3",
             "bitdepth": 10
           }
         },
@@ -152,7 +160,7 @@
           "vrr": false,
           "disabled": false,
           "hyprland": {
-            "colorManagement": "adobe",
+            "colorManagement": "dp3",
             "bitdepth": 10
           }
         }
@@ -184,31 +192,29 @@
           "mode": "1920x1080@59.999",
           "position": {
             "x": 0,
-            "y": 288
+            "y": 0
           },
           "scale": 1.25,
           "transform": "Normal",
           "vrr": false,
           "disabled": false,
           "hyprland": {
-            "colorManagement": "dp3"
+            "colorManagement": "dp3",
+            "bitdepth": 10
           }
         },
-        "DP-1": {
-          "mode": "2560x1440@99.946",
+        "HDMI-A-1": {
+          "mode": "1920x1080@60.000",
           "position": {
-            "x": 1536,
+            "x": 0,
             "y": 0
           },
-          "scale": 1.25,
+          "scale": 1,
           "transform": "Normal",
-          "vrr": true,
+          "vrr": false,
           "disabled": false,
           "hyprland": {
-            "colorManagement": "auto",
-            "bitdepth": 10,
-            "sdrBrightness": 2,
-            "sdrSaturation": 1
+            "mirror": "eDP-1"
           }
         }
       }
@@ -314,6 +320,39 @@
           "vrr": false,
           "disabled": false,
           "hyprland": {}
+        }
+      }
+    },
+    {
+      "id": "profile_1795598818405_blbk4gi",
+      "name": "tslas",
+      "outputs": {
+        "HDMI-A-1": {
+          "mode": "1920x1080@60.000",
+          "position": {
+            "x": 0,
+            "y": 8
+          },
+          "scale": 1,
+          "transform": "Normal",
+          "vrr": false,
+          "disabled": false,
+          "hyprland": {}
+        },
+        "eDP-1": {
+          "mode": "1920x1080@59.999",
+          "position": {
+            "x": 386,
+            "y": 0
+          },
+          "scale": 1.25,
+          "transform": "Normal",
+          "vrr": false,
+          "disabled": true,
+          "hyprland": {
+            "colorManagement": "dp3",
+            "bitdepth": 10
+          }
         }
       }
     }
