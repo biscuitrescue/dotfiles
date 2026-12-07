@@ -137,10 +137,11 @@
           "vrr": false,
           "disabled": false,
           "hyprland": {
-            "colorManagement": "hdr",
+            "colorManagement": "auto",
             "bitdepth": 10,
             "sdrBrightness": 2,
-            "sdrSaturation": 1
+            "sdrSaturation": 1.5,
+            "sdrEotf": "srgb"
           }
         }
       }
@@ -188,10 +189,10 @@
       "id": "profile_1784473258087_rq4jja8",
       "name": "lg",
       "outputs": {
-        "eDP-1": {
-          "mode": "1920x1080@59.999",
+        "DP-1": {
+          "mode": "2560x1440@59.951",
           "position": {
-            "x": 0,
+            "x": 1536,
             "y": 0
           },
           "scale": 1.25,
@@ -199,22 +200,27 @@
           "vrr": false,
           "disabled": false,
           "hyprland": {
-            "colorManagement": "dp3",
-            "bitdepth": 10
+            "colorManagement": "auto",
+            "bitdepth": 10,
+            "sdrBrightness": 2,
+            "sdrSaturation": 1.5,
+            "sdrEotf": "srgb"
           }
         },
-        "HDMI-A-1": {
-          "mode": "1920x1080@60.000",
+        "eDP-1": {
+          "mode": "1920x1080@59.999",
           "position": {
             "x": 0,
-            "y": 0
+            "y": 288
           },
-          "scale": 1,
+          "scale": 1.25,
           "transform": "Normal",
           "vrr": false,
           "disabled": false,
           "hyprland": {
-            "mirror": "eDP-1"
+            "colorManagement": "dp3",
+            "bitdepth": 10,
+            "disabled": false
           }
         }
       }

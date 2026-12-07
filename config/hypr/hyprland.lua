@@ -109,3 +109,5 @@ require("dms.cursor")
 require("dms.binds")
 require("dms.binds-user")
 require("dms.windowrules")
+
+require("dms-theme-sync")

@@ -34,10 +34,6 @@
       "path": "SystemMonitorPlus",
       "commit": "63fe6b87c497f1f7c2ea61432716817db1c5c3a4"
     },
-    "tasks": {
-      "repo": "https://github.com/AyoItsYas/dms-tasks",
-      "commit": "da212be5e329053a9a1e77b3826221674c6bbe77"
-    },
     "usbManager": {
       "repo": "https://github.com/NordicsSys/dms-usb-manager",
       "commit": "483d97c108314b1cf0c5df62141517e79636d937"

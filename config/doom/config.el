@@ -160,3 +160,6 @@ Higher is slower.")
               (lambda ()
                 (interactive)
                 (org-emphasize ?=))))
+
+(set-frame-parameter nil 'alpha-background 90)
+(add-to-list 'default-frame-alist '(alpha-background . 90))

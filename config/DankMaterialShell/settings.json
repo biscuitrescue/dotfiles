@@ -49,7 +49,7 @@
       "cursorHideTimeout": 0
     }
   },
-  "fontFamily": "Monaspace Krypton Frozen",
+  "fontFamily": "Zed Sans",
   "monoFontFamily": "JetBrains Mono",
   "textRenderType": 1,
   "textRenderQuality": 4,
@@ -83,36 +83,62 @@
       "id": "default",
       "name": "Main Bar",
       "enabled": true,
-      "position": 0,
+      "position": 3,
       "screenPreferences": [
         "all"
       ],
       "showOnLastDisplay": true,
       "leftWidgets": [
-        "music",
-        "clock",
-        "weather",
-        {
-          "id": "focusedWindow",
-          "enabled": false
-        }
-      ],
-      "centerWidgets": [
         {
           "id": "workspaceSwitcher",
           "enabled": true,
           "showWorkspaceIndex": true
+        },
+        {
+          "id": "usbManager",
+          "enabled": true
+        },
+        {
+          "id": "catWidget",
+          "enabled": true
+        },
+        {
+          "id": "volumeMixer",
+          "enabled": false
+        },
+        {
+          "id": "audioPortSwitcher",
+          "enabled": false
         }
+      ],
+      "centerWidgets": [
+        "music",
+        "clock",
+        "weather"
       ],
       "rightWidgets": [
         "systemTray",
+        {
+          "id": "bitwarden",
+          "enabled": true
+        },
         {
           "id": "warpToggle",
           "enabled": true
         },
         "clipboard",
-        "cpuUsage",
-        "memUsage",
+        {
+          "id": "systemMonitorPlus",
+          "enabled": true
+        },
+        {
+          "id": "cpuUsage",
+          "enabled": false
+        },
+        {
+          "id": "memUsage",
+          "enabled": false
+        },
         "notificationButton",
         "battery",
         {
@@ -140,7 +166,7 @@
       "maximizeWidgetIcons": false,
       "maximizeWidgetText": false,
       "widgetPadding": 8,
-      "gothCornersEnabled": true,
+      "gothCornersEnabled": false,
       "gothCornerRadiusOverride": false,
       "gothCornerRadiusValue": 42,
       "borderEnabled": false,
@@ -151,7 +177,7 @@
       "widgetOutlineColor": "primary",
       "widgetOutlineOpacity": 1,
       "widgetOutlineThickness": 1,
-      "fontScale": 0.97,
+      "fontScale": 1,
       "iconScale": 1,
       "autoHide": false,
       "autoHideStrict": false,
@@ -171,9 +197,9 @@
       "shadowColorMode": "default",
       "shadowCustomColor": "#000000",
       "clickThrough": false,
-      "hoverPopouts": true,
+      "hoverPopouts": false,
       "hoverPopoutDelay": 196,
-      "attachToScreenEdge": true,
+      "attachToScreenEdge": false,
       "islandReserveThickness": 24,
       "islandCompactThickness": 29,
       "islandOuterGap": 4,
@@ -184,10 +210,13 @@
       "islandNotificationExpand": false,
       "followInterfaceStyle": false,
       "widgetFollowInterfaceStyle": false,
-      "island": false,
       "dot": false,
       "barLengthPadding": 17,
-      "widgetStyle": "segments"
+      "widgetStyle": "segments",
+      "barLengthMode": "percent",
+      "barLengthPercent": 85,
+      "middleClickAction": "spotlight",
+      "rightClickAction": "control-center"
     },
     {
       "id": "dot1793256109602",
@@ -280,7 +309,6 @@
       "islandNotificationExpand": false,
       "followInterfaceStyle": false,
       "widgetFollowInterfaceStyle": true,
-      "island": false,
       "dot": true
     }
   ],
@@ -408,7 +436,7 @@
         "all"
       ],
       "showOnLastDisplay": true,
-      "position": 1,
+      "position": 2,
       "mode": "compact",
       "middleClickAction": "close",
       "taskbarAlign": "center",
@@ -481,14 +509,23 @@
   "blurLayerOutlineOpacity": 0,
   "matugenScheme": "scheme-tonal-spot",
   "matugenSpec": "2025",
-  "fontScale": 1,
+  "fontScale": 1.02,
   "displayFontFamily": "SF Pro Display",
-  "launcherStyle": "spotlight",
+  "launcherStyle": "full",
   "fontWeight": 400,
   "springBounce": 2,
   "syncComponentAnimationSpeeds": true,
   "osdAlwaysShowValue": false,
   "avatarRing": "tertiary",
   "barInsetPaddingSyncAll": true,
-  "barInsetPaddingShared": -1
+  "barInsetPaddingShared": -1,
+  "muxUseCustomCommand": false,
+  "displayProfileAutoSelect": false,
+  "terminalPalette": "default",
+  "terminalsAlwaysDark": true,
+  "connectedFrameBarStyleBackups": {},
+  "frameEnabled": false,
+  "dankLauncherV2Size": "compact",
+  "dankLauncherV2BorderEnabled": true,
+  "spotlightBarShowModeChips": true
 }

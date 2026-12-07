@@ -18,7 +18,7 @@
     "disabledEngines": []
   },
   "wallpaperBing": {
-    "enabled": true
+    "enabled": false
   },
   "warpToggle": {
     "enabled": true
@@ -32,6 +32,32 @@
   },
   "smartTimer": {
     "enabled": true,
-    "noTrigger": true
+    "noTrigger": true,
+    "hourglassStyle": "classic"
+  },
+  "bitwarden": {
+    "enabled": true,
+    "autoTypeEnabled": false,
+    "colorizeIcon": true
+  },
+  "systemMonitorPlus": {
+    "enabled": true,
+    "cpuTempEnabled": false,
+    "ramUsageEnabled": true,
+    "diskPartitionUsageEnabled": false,
+    "resourceOrder": "ramUsage,cpuUsage,cpuTemp,gpuTemp,diskPartitionUsage,networkSpeed"
+  },
+  "catWidget": {
+    "enabled": true
+  },
+  "dmsThemeSync": {
+    "enabled": false,
+    "folderColorBaseThemeDark": "",
+    "folderColorBaseThemeLight": "",
+    "folderColorBaseTheme": ""
+  },
+  "calculator": {
+    "enabled": true,
+    "trigger": "="
   }
 }

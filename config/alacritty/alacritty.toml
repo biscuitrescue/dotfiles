@@ -117,7 +117,7 @@ mods = "Shift"
 history = 5008
 
 [window]
-opacity = 1
+opacity = 0.9
 title = "Alacritty"
 
 [window.class]
@@ -134,3 +134,8 @@ y = 10
 
 [general]
 import = ["~/.config/alacritty/themes/onyx.toml"]
+
+[[keyboard.bindings]]
+key = "Return"
+mods = "Shift"
+chars = "\u001B\r"
