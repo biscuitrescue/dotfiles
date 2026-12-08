@@ -54,7 +54,7 @@
   "textRenderType": 1,
   "textRenderQuality": 4,
   "useSystemSoundTheme": true,
-  "soundLogin": true,
+  "soundLogin": false,
   "acMonitorTimeout": 900,
   "acLockTimeout": 600,
   "acSuspendTimeout": 1200,
@@ -83,7 +83,7 @@
       "id": "default",
       "name": "Main Bar",
       "enabled": true,
-      "position": 3,
+      "position": 1,
       "screenPreferences": [
         "all"
       ],
@@ -156,7 +156,7 @@
         }
       ],
       "spacing": 3,
-      "innerPadding": -8,
+      "innerPadding": -5,
       "barInsetPadding": -1,
       "bottomGap": 0,
       "transparency": 1,
@@ -165,7 +165,7 @@
       "noBackground": false,
       "maximizeWidgetIcons": false,
       "maximizeWidgetText": false,
-      "widgetPadding": 8,
+      "widgetPadding": 4,
       "gothCornersEnabled": false,
       "gothCornerRadiusOverride": false,
       "gothCornerRadiusValue": 42,
@@ -214,7 +214,7 @@
       "barLengthPadding": 17,
       "widgetStyle": "segments",
       "barLengthMode": "percent",
-      "barLengthPercent": 85,
+      "barLengthPercent": 90,
       "middleClickAction": "spotlight",
       "rightClickAction": "control-center"
     },
