@@ -1,49 +1,49 @@
 {
   "ui": {
-    "border_primary": "#eebe8b",
-    "border_secondary": "#e0c1a3",
-    "header_background": "#eebe8b",
-    "header_text": "#593912",
-    "footer_background": "#120d08",
-    "footer_text": "#b9a899",
-    "text_primary": "#f5e2d2",
-    "text_secondary": "#b9a899",
-    "text_accent": "#eebe8b",
-    "selection_background": "#eebe8b",
-    "selection_text": "#593912"
+    "border_primary": "#f7b770",
+    "border_secondary": "#bfc6dc",
+    "header_background": "#f7b770",
+    "header_text": "#5b3600",
+    "footer_background": "#160c00",
+    "footer_text": "#c6a678",
+    "text_primary": "#ffe1b8",
+    "text_secondary": "#c6a678",
+    "text_accent": "#f7b770",
+    "selection_background": "#f7b770",
+    "selection_text": "#5b3600"
   },
   "charts": {
-    "network_download": "#eebe8b",
-    "network_upload": "#6e4b23",
-    "network_line": "#e0c1a3",
-    "cpu_core_low": "#6e4b23",
-    "cpu_core_medium": "#eebe8b",
-    "cpu_core_high": "#fafebb",
-    "disk_read": "#eebe8b",
-    "disk_write": "#6e4b23"
+    "network_download": "#f7b770",
+    "network_upload": "#764808",
+    "network_line": "#bfc6dc",
+    "cpu_core_low": "#764808",
+    "cpu_core_medium": "#f7b770",
+    "cpu_core_high": "#a9c7ff",
+    "disk_read": "#f7b770",
+    "disk_write": "#764808"
   },
   "progress_bars": {
-    "memory_low": "#6e4b23",
-    "memory_medium": "#eebe8b",
-    "memory_high": "#fafebb",
-    "disk_low": "#6e4b23",
-    "disk_medium": "#eebe8b",
-    "disk_high": "#fafebb",
-    "cpu_low": "#6e4b23",
-    "cpu_medium": "#eebe8b",
-    "cpu_high": "#fafebb",
-    "progress_background": "#201810"
+    "memory_low": "#764808",
+    "memory_medium": "#f7b770",
+    "memory_high": "#a9c7ff",
+    "disk_low": "#764808",
+    "disk_medium": "#f7b770",
+    "disk_high": "#a9c7ff",
+    "cpu_low": "#764808",
+    "cpu_medium": "#f7b770",
+    "cpu_high": "#a9c7ff",
+    "progress_background": "#251701"
   },
   "temperature": {
-    "cold": "#6e4b23",
-    "warm": "#eebe8b",
-    "hot": "#fafebb",
-    "danger": "#f97758"
+    "cold": "#764808",
+    "warm": "#f7b770",
+    "hot": "#a9c7ff",
+    "danger": "#fe7453"
   },
   "status": {
     "success": "#22C55E",
     "warning": "#F59E0B",
-    "error": "#f97758",
-    "info": "#eebe8b"
+    "error": "#fe7453",
+    "info": "#f7b770"
   }
 }

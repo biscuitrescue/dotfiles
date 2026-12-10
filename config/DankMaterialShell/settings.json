@@ -21,9 +21,9 @@
   "widgetBackgroundColor": "sth",
   "widgetColorMode": "colorful",
   "controlCenterTileColorMode": "primaryContainer",
-  "hyprlandLayoutGapsOverride": 6,
+  "hyprlandLayoutGapsOverride": 5,
   "hyprlandLayoutGapsOutOverride": 9,
-  "hyprlandLayoutBorderSize": 0,
+  "hyprlandLayoutBorderSize": 1,
   "calendarBackend": "dankcal",
   "clockFormat": "12h",
   "motionEffect": 3,
@@ -83,7 +83,7 @@
       "id": "default",
       "name": "Main Bar",
       "enabled": true,
-      "position": 1,
+      "position": 0,
       "screenPreferences": [
         "all"
       ],
@@ -119,6 +119,10 @@
       "rightWidgets": [
         "systemTray",
         {
+          "id": "idleInhibitor",
+          "enabled": true
+        },
+        {
           "id": "bitwarden",
           "enabled": true
         },
@@ -127,6 +131,12 @@
           "enabled": true
         },
         "clipboard",
+        "notificationButton",
+        {
+          "id": "spacer",
+          "enabled": true,
+          "size": 5
+        },
         {
           "id": "systemMonitorPlus",
           "enabled": true
@@ -139,10 +149,17 @@
           "id": "memUsage",
           "enabled": false
         },
-        "notificationButton",
-        "battery",
+        {
+          "id": "spacer",
+          "enabled": true,
+          "size": 5
+        },
         {
           "id": "smartTimer",
+          "enabled": true
+        },
+        {
+          "id": "privacyIndicator",
           "enabled": true
         },
         {
@@ -151,9 +168,11 @@
           "showMicPercent": true
         },
         {
-          "id": "privacyIndicator",
-          "enabled": true
-        }
+          "id": "spacer",
+          "enabled": true,
+          "size": 5
+        },
+        "battery"
       ],
       "spacing": 3,
       "innerPadding": -5,
@@ -216,7 +235,8 @@
       "barLengthMode": "percent",
       "barLengthPercent": 90,
       "middleClickAction": "spotlight",
-      "rightClickAction": "control-center"
+      "rightClickAction": "control-center",
+      "islandSatelliteGap": 12
     },
     {
       "id": "dot1793256109602",
@@ -309,7 +329,8 @@
       "islandNotificationExpand": false,
       "followInterfaceStyle": false,
       "widgetFollowInterfaceStyle": true,
-      "dot": true
+      "dot": true,
+      "islandSatelliteGap": 12
     }
   ],
   "builtInPluginSettings": {
@@ -326,7 +347,7 @@
       "trigger": "qrg"
     }
   },
-  "frameThickness": 8,
+  "frameThickness": 16,
   "frameRounding": 15,
   "frameBarSize": 30,
   "frameCloseGaps": false,
@@ -424,7 +445,7 @@
       }
     }
   ],
-  "radiusStrength": 25,
+  "radiusStrength": 50,
   "animationDuration": 500,
   "blurBorderEnabled": true,
   "dockConfigs": [
@@ -442,8 +463,8 @@
       "taskbarAlign": "center",
       "widgetExpansion": "popout",
       "iconSize": 40,
-      "spacing": 4,
-      "itemSpacing": 4,
+      "spacing": 8,
+      "itemSpacing": 8,
       "margin": 0,
       "bottomGap": 0,
       "transparency": 1,
@@ -505,9 +526,9 @@
   "dmsWindowsFloatingSeeded": [
     "hyprland"
   ],
-  "radiusMode": "scale",
+  "radiusMode": "fixed",
   "blurLayerOutlineOpacity": 0,
-  "matugenScheme": "scheme-tonal-spot",
+  "matugenScheme": "scheme-expressive",
   "matugenSpec": "2025",
   "fontScale": 1.02,
   "displayFontFamily": "SF Pro Display",
@@ -527,5 +548,14 @@
   "frameEnabled": false,
   "dankLauncherV2Size": "compact",
   "dankLauncherV2BorderEnabled": true,
-  "spotlightBarShowModeChips": true
+  "spotlightBarShowModeChips": true,
+  "hyprlandResizeOnBorder": false,
+  "hyprlandBlurVariant": "frost",
+  "interfaceStyle": "classic",
+  "density": "comfortable",
+  "blurForegroundLayers": true,
+  "blurBorderOpacity": 0.12,
+  "fixedRadius": 14,
+  "focusRingEnabled": true,
+  "scrollbarsEnabled": true
 }

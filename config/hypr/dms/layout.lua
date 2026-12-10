@@ -2,15 +2,17 @@
 
 hl.config({
 	general = {
-		gaps_in = 6,
+		gaps_in = 5,
 		gaps_out = 9,
-		border_size = 0,
+		border_size = 1,
 		resize_on_border = false,
 	},
 	decoration = {
-		rounding = 8,
+		rounding = 14,
 		blur = {
 			passes = 2,
+			enabled = true,
+			variant = "frost",
 		},
 	},
 })
