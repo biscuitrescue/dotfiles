@@ -133,11 +133,6 @@
         "clipboard",
         "notificationButton",
         {
-          "id": "spacer",
-          "enabled": true,
-          "size": 5
-        },
-        {
           "id": "systemMonitorPlus",
           "enabled": true
         },
@@ -150,11 +145,6 @@
           "enabled": false
         },
         {
-          "id": "spacer",
-          "enabled": true,
-          "size": 5
-        },
-        {
           "id": "smartTimer",
           "enabled": true
         },
@@ -162,19 +152,14 @@
           "id": "privacyIndicator",
           "enabled": true
         },
+        "battery",
         {
           "id": "controlCenterButton",
           "enabled": true,
           "showMicPercent": true
-        },
-        {
-          "id": "spacer",
-          "enabled": true,
-          "size": 5
-        },
-        "battery"
+        }
       ],
-      "spacing": 3,
+      "spacing": 4,
       "innerPadding": -5,
       "barInsetPadding": -1,
       "bottomGap": 0,
@@ -184,7 +169,7 @@
       "noBackground": false,
       "maximizeWidgetIcons": false,
       "maximizeWidgetText": false,
-      "widgetPadding": 4,
+      "widgetPadding": 8,
       "gothCornersEnabled": false,
       "gothCornerRadiusOverride": false,
       "gothCornerRadiusValue": 42,
@@ -538,8 +523,8 @@
   "syncComponentAnimationSpeeds": true,
   "osdAlwaysShowValue": false,
   "avatarRing": "tertiary",
-  "barInsetPaddingSyncAll": true,
-  "barInsetPaddingShared": -1,
+  "barInsetPaddingSyncAll": false,
+  "barInsetPaddingShared": 8,
   "muxUseCustomCommand": false,
   "displayProfileAutoSelect": false,
   "terminalPalette": "default",
@@ -554,8 +539,9 @@
   "interfaceStyle": "classic",
   "density": "comfortable",
   "blurForegroundLayers": true,
-  "blurBorderOpacity": 0.12,
+  "blurBorderOpacity": 0.35,
   "fixedRadius": 14,
   "focusRingEnabled": true,
-  "scrollbarsEnabled": true
+  "scrollbarsEnabled": true,
+  "sectionDividerOpacity": 0.1
 }
